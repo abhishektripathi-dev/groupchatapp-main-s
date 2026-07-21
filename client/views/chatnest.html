@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Nest</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="../css/chatnest.css" >
+</head>
+<body>
+    <div id="sidebar">
+        <div id="sidebar-header">
+            <button id="creategroup">Create Group</button>
+        </div>
+    </div>
+
+    <div id="chat">
+        <div id="header">
+            <h4>chat nest</h4>
+            <p id="user-name"></p>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <p id="chat-name"></p>
+                <div id="admin-power">
+                    <button id="edit-member">Edit Member</button>
+                </div>
+            </div>
+            <div id="chat-content"></div>
+            <div id="send-value-container">
+                <button id="send-file-btn">Send files</button>
+                <form id="send-chat">
+                    <input name="message" id="message" placeholder="Type a message" required>
+                    <button type="submit" id="send-btn">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="create-group-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create a Group</h2>
+            <form id="create-group-form">
+                <label for="group-name">Group Name:</label>
+                <input type="text" id="group-name" required>
+                
+                <label for="group-description">Description:</label>
+                <textarea id="group-description" required></textarea>
+                
+                <button type="submit">Create</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-member-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-edit-modal">&times;</span>
+            <h2>Edit Group Members</h2>
+            <div>
+                <input type="text" id="add-member-phone" placeholder="Enter phone number">
+                <button id="add-member-btn">Add Member</button>
+            </div>
+            <ul id="group-member-list"></ul>
+        </div>
+    </div>
+
+    <div id="send-file-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-send-file-modal">&times;</span>
+            <h2>add files</h2>
+            <div>
+                <input type="file" class="attachments-input" multiple>
+                <button id="upload-file-btn">send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../scripts/chatNest.js"></script>
+    
+</body>
+</html>
